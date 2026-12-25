@@ -61,6 +61,7 @@ const contentCollections = [
   { path: '/api/testimonials', body: { name: 'Jane', review: 'Great work' } },
   { path: '/api/faqs', body: { question: 'Do you freelance?', answer: 'Yes' } },
   { path: '/api/blog', body: { title: 'Hello', content: 'World' } },
+  { path: '/api/videos', body: { title: 'Demo', category: 'Ads' } },
   { path: '/api/experience', body: { title: 'Frontend Developer' } },
   { path: '/api/achievements', body: { title: 'Best Marshal' } },
   { path: '/api/timeline', body: { year: '2025', title: 'Advanced Development' } },

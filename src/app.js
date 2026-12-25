@@ -16,6 +16,7 @@ import planRoutes from './features/plans/plan.routes.js';
 import testimonialRoutes from './features/testimonials/testimonial.routes.js';
 import faqRoutes from './features/faqs/faq.routes.js';
 import blogRoutes from './features/blog/blogPost.routes.js';
+import videoRoutes from './features/videos/video.routes.js';
 import experienceRoutes from './features/experience/experience.routes.js';
 import achievementRoutes from './features/achievements/achievement.routes.js';
 import timelineRoutes from './features/timeline/timeline.routes.js';
@@ -83,6 +84,7 @@ export function createApp() {
   app.use('/api/testimonials', testimonialRoutes);
   app.use('/api/faqs', faqRoutes);
   app.use('/api/blog', blogRoutes);
+  app.use('/api/videos', videoRoutes);
   app.use('/api/experience', experienceRoutes);
   app.use('/api/achievements', achievementRoutes);
   app.use('/api/timeline', timelineRoutes);
