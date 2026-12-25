@@ -20,8 +20,7 @@ export const orderField = {
 };
 
 /**
- * Tenant owner. Every content document belongs to exactly one user so that
- * `/saker` and `/sumaiya` stay fully separated.
+ * Owner of the Saker portfolio content.
  */
 export const ownerField = {
   type: mongoose.Schema.Types.ObjectId,

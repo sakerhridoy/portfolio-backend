@@ -42,7 +42,7 @@ router.patch(
   authController.updateProfile
 );
 
-// Public: resolve a portfolio owner by slug (`/saker`, `/sumaiya`).
+// Public: resolve a portfolio owner by slug.
 router.get('/portfolio/:slug', authController.getUserBySlug);
 
 router.post(

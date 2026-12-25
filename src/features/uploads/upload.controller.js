@@ -17,15 +17,7 @@ function resolveOwnerSlug(req) {
 
   if (directSlug) return String(directSlug).toLowerCase();
 
-  const email = String(req.user?.email || '').toLowerCase();
-  const name = String(req.user?.name || '').toLowerCase();
-
-  // Specifically check for Sumaiya's identifier
-  if (email.includes('sumaiya') || name.includes('sumaiya')) {
-    return 'sumaiya';
-  }
-
-  // If no tenant is identified, return 'saker' as the default tenant
+  // Use the Saker portfolio when no owner is supplied.
   return 'saker';
 }
 

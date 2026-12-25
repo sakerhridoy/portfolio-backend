@@ -20,7 +20,7 @@ const customLinkSchema = new mongoose.Schema(
 
 const projectSchema = new mongoose.Schema(
   {
-    // Tenant owner — keeps `/saker` and `/sumaiya` portfolios separated.
+    // Owner of this Saker portfolio project.
     owner: ownerField,
     title: {
       type: String,

@@ -51,11 +51,6 @@ export const config = Object.freeze({
       apiKey: process.env.CLOUDINARY_SAKER_API_KEY || '',
       apiSecret: process.env.CLOUDINARY_SAKER_API_SECRET || '',
     },
-    sumaiya: {
-      cloudName: process.env.CLOUDINARY_SUMAIYA_CLOUD_NAME || '',
-      apiKey: process.env.CLOUDINARY_SUMAIYA_API_KEY || '',
-      apiSecret: process.env.CLOUDINARY_SUMAIYA_API_SECRET || '',
-    },
   }),
 });
 

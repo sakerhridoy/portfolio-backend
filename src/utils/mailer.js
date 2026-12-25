@@ -1,18 +1,8 @@
 import { Resend } from 'resend';
 
 const getMailerForTenant = (ownerSlug) => {
-  let apiKey, ownerEmail;
-
-  if (ownerSlug === 'saker') {
-    apiKey = process.env.RESEND_API_KEY_SAKER;
-    ownerEmail = process.env.OWNER_EMAIL_SAKER;
-  } else if (ownerSlug === 'sumaiya') {
-    apiKey = process.env.RESEND_API_KEY_SUMAIYA;
-    ownerEmail = process.env.OWNER_EMAIL_SUMAIYA;
-  }
-
-  // Fallback to general settings if tenant-specific is missing
-  apiKey = apiKey || process.env.RESEND_API_KEY;
+  let apiKey = process.env.RESEND_API_KEY_SAKER || process.env.RESEND_API_KEY;
+  let ownerEmail = process.env.OWNER_EMAIL_SAKER;
   const fromEmail = process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev';
 
   if (!apiKey) {
@@ -39,7 +29,7 @@ const getMailerForTenant = (ownerSlug) => {
               <h2 style="color: #333;">New Inquiry Received</h2>
               <p><strong>Inquiry ID:</strong> #INQ-${lead._id.toString().slice(-6)}</p>
               <p><strong>Date:</strong> ${new Date().toLocaleString()}</p>
-              <p><strong>Portfolio:</strong> ${ownerSlug === 'sumaiya' ? 'Sumaiya' : 'Saker'}</p>
+              <p><strong>Portfolio:</strong> Saker</p>
               <hr style="border: 0; border-top: 1px solid #eee;" />
               <p><strong>Client Name:</strong> ${lead.name}</p>
               <p><strong>Client Email:</strong> <a href="mailto:${lead.email}">${lead.email}</a></p>

@@ -10,16 +10,7 @@ const SAKER_DEFAULTS = {
   tabTitle: 'SakerHridoy - webDeveloper',
 };
 
-const TENANT_PRESETS = {
-  sumaiya: {
-    heroTitle: 'Sumaiya Tazeen',
-    heroSubtitle: 'Graphic & UI/UX Designer',
-    siteName: 'SumaiyaTazeen',
-    tabTitle: 'SumaiyaTazeen - graphic&ui/ux designer',
-    aboutShort:
-      'I design interfaces and brand visuals with a focus on layout, type, and how people move through a screen.',
-  },
-};
+const TENANT_PRESETS = {};
 
 function identityForUser(user) {
   if (!user) return null;
@@ -44,6 +35,7 @@ function stillUsingSakerDefaults(settings) {
 
 const SCALAR_FIELDS = [
   'themePreset',
+  'themeMode',
 
   'heroTitle',
   'heroSubtitle',

@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { body } from 'express-validator';
 import * as settingController from './setting.controller.js';
-import { protect, requireStaff } from '../../middleware/auth.js';
+import { optionalAuth, protect, requireStaff } from '../../middleware/auth.js';
 import { resolveTenant } from '../../middleware/tenant.js';
 import { validate } from '../../middleware/validate.js';
 
@@ -12,7 +12,7 @@ const socialValidators = ['github', 'linkedin', 'twitter', 'facebook', 'instagra
 );
 
 // Public
-router.get('/', resolveTenant, settingController.get);
+router.get('/', optionalAuth, resolveTenant, settingController.get);
 
 // Admin — settings are per-tenant, so any signed-in user may edit their own.
 router.put(
@@ -21,6 +21,8 @@ router.put(
   resolveTenant,
   requireStaff,
   validate([
+    body('themePreset').optional().isIn(['cyan', 'violet', 'gold']),
+    body('themeMode').optional().isIn(['dark', 'light']),
     body('heroTitle').optional().isString(),
     body('heroSubtitle').optional().isString(),
     body('profession').optional().isString(),

@@ -19,7 +19,7 @@ const userSchema = new mongoose.Schema(
       trim: true,
       match: [/^\S+@\S+\.\S+$/, 'Email must be a valid email address'],
     },
-    // Public portfolio slug (`/saker`, `/sumaiya`). Unique across the site.
+    // Public portfolio slug, currently `/saker`.
     slug: {
       type: String,
       lowercase: true,
